@@ -1,0 +1,35 @@
+# Taghazout Surf Expo - Configuration Apache
+
+# Activer le moteur de réécriture
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /taghazout-surf-expo/
+</IfModule>
+
+# Protection des fichiers sensibles
+<FilesMatch "(\.sql|\.md|composer\.json|\.git)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Désactiver l'affichage des répertoires
+Options -Indexes
+
+# Protection contre les injections de fichiers
+<FilesMatch "\.(php|php3|php4|php5|phtml)$">
+    Order allow,deny
+    Allow from all
+</FilesMatch>
+
+# Configuration de sécurité supplémentaire
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Configuration PHP
+<IfModule mod_php7.c>
+    php_value session.cookie_httponly 1
+    php_value session.use_strict_mode 1
+</IfModule>
